@@ -1,10 +1,10 @@
-# Insurgency: Heavy Combat / 叛乱：鏖战
+# Insurgency: Heavy Combat Overhaul / 叛乱：鏖战
 
 COOP Checkpoint Overhaul: Intense Combat Against Smarter, Harsher AI | More Grenades & Suppressive Fire | Play Solo, Host LAN Co-op or Run a Dedicated Server
 
 合作检查点模式大改｜与更智能、更凶悍的敌方 AI 激战，体验更密集的手雷与火力压制｜本地单人、局域网合作、独立开服
 
-[English](#english) · [中文说明](#中文说明) · [Windows ZIP / 下载](https://github.com/ishtli/Insurgency-Heavy-Combat/releases/latest) · [ModDB](https://www.moddb.com/mods/insurgency-lan-tactical) · [Gameplay / 实机演示](https://youtu.be/UuXXtr9oeoQ)
+[English](#english) · [中文说明](#中文说明) · [Windows ZIP / 下载](https://github.com/ishtli/Insurgency-Heavy-Combat-Overhaul/releases/latest) · [ModDB](https://www.moddb.com/mods/insurgency-lan-tactical) · [Gameplay / 实机演示](https://youtu.be/UuXXtr9oeoQ)
 
 ## English
 
@@ -29,7 +29,7 @@ The ZIP does not redistribute game or Workshop assets. This project has no separ
 
 ### Project and features
 
-**Insurgency: Heavy Combat 1.1.0** is a Windows launcher and SourceMod gameplay helper for **Insurgency (2014), Steam App 222880**. It builds on the public 35 Angry Bots Workshop package. This is not a Sandstorm mod or an exact reproduction of a private server.
+**Insurgency: Heavy Combat Overhaul 1.1.0** is a Windows launcher and SourceMod gameplay helper for **Insurgency (2014), Steam App 222880**. It builds on the public 35 Angry Bots Workshop package. This is not a Sandstorm mod or an exact reproduction of a private server.
 
 The project prioritizes locally tested single-player co-op. A 1–4 player LAN workflow is intended, but multi-client resource distribution and every map's restart/spawn behavior are not fully validated.
 
@@ -58,7 +58,7 @@ The settings tab shows required dependency status/source links on the left and f
 
 ### Installation
 
-1. Download the **Windows release ZIP** from [Releases](https://github.com/ishtli/Insurgency-Heavy-Combat/releases) and extract the entire folder. GitHub's source ZIP is not a ready-to-run build.
+1. Download the **Windows release ZIP** from [Releases](https://github.com/ishtli/Insurgency-Heavy-Combat-Overhaul/releases) and extract the entire folder. GitHub's source ZIP is not a ready-to-run build.
 2. Install the original game and subscribe to the four Workshop items linked above.
 3. Open `InsurgencyLAN.exe`, choose **Install / Repair → Check environment**, then **Install / Repair Server** if needed. The launcher downloads Valve server files and verified official Metamod/SourceMod archives, then deploys bundled plugins. Progress and cancellation are in the same tab; no setup script is required.
 4. Return home, refresh downloads, confirm dependencies, choose a Checkpoint map and start a local room. Routine play requires no game-console commands.
@@ -171,7 +171,7 @@ Windows 上的 **Insurgency 2014** 本地合作启动器与 SourceMod 战术辅�
 
 ### 下载与第一次安装
 
-1. 从 [Releases](https://github.com/ishtli/Insurgency-Heavy-Combat/releases) 下载 **Windows 发布 ZIP**，完整解压。不要只取出 EXE，也不要把 GitHub 的 `Source code.zip` 当成成品。
+1. 从 [Releases](https://github.com/ishtli/Insurgency-Heavy-Combat-Overhaul/releases) 下载 **Windows 发布 ZIP**，完整解压。不要只取出 EXE，也不要把 GitHub 的 `Source code.zip` 当成成品。
 2. 安装正版游戏与 Steam，订阅下表的工坊内容，等待下载完成。
 3. 运行 `InsurgencyLAN.exe`，点击右上角 **安装 / 修复**，先“检查环境”，需要时点击“一键安装 / 修复”。首次会从 Valve 下载数 GB 的服务端文件，再安装官方 Metamod / SourceMod 和配套插件。进度、结果与取消按钮都在页面内，无需运行安装脚本。
 4. 回到首页，点“刷新下载”，确认依赖齐备，加载 `TacticalRehearsal-Main`，选择 Checkpoint 地图，再点“开始本地游戏 / 开局域网房”。日常开局不需要游戏控制台。
@@ -229,7 +229,7 @@ CI 执行 Windows 构建、自测与干净打包。数学、模拟与界面自�
 
 ### 问题反馈与许可
 
-在 [Issues](https://github.com/ishtli/Insurgency-Heavy-Combat/issues) 提供版本、地图、难度、模组开关、复现步骤。先查看日志内容再决定是否公开附上；不要提交密码、身份信息或未经检查的完整控制台日志。
+在 [Issues](https://github.com/ishtli/Insurgency-Heavy-Combat-Overhaul/issues) 提供版本、地图、难度、模组开关、复现步骤。先查看日志内容再决定是否公开附上；不要提交密码、身份信息或未经检查的完整控制台日志。
 
 本项目代码采用 [GPL-3.0-or-later](LICENSE)。SuicideBomber 保留 [MIT 许可](LICENSES/SuicideBomber-MIT.txt)，gamedata 和 SourceMod 相关声明见 [依赖说明](docs/DEPENDENCIES.md)。工坊内容、游戏和其他外部项目保留各自权利；本仓库不是它们的官方发布渠道。
 

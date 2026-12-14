@@ -43,7 +43,7 @@ public sealed partial class LanForm : Form {
         install=gameInstall;content=scanned;dataDir=storage??Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"presets");ProfileStore.MigrateReadableNames(dataDir);
         profile=initialProfile==null?SessionProfile.CreateMain(true):initialProfile.Clone();
         string mainPreset=Path.Combine(dataDir,ProfileStore.FileName(SessionProfile.MainName));if(File.Exists(mainPreset)){string text=File.ReadAllText(mainPreset);if(PresetScopes.Kind(text).Length==0)profile=ProfileStore.Decode(text);else OpeningPresetStore.Decode(text).Apply(profile);}
-        Text="Insurgency: Heavy Combat 1.1.0 · 叛乱：鏖战 · AI 0–10";ClientSize=new Size(1000,810);
+        Text="Insurgency: Heavy Combat Overhaul 1.1.0 · 叛乱：鏖战 · AI 0–10";ClientSize=new Size(1000,810);
         FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
         Font=new Font("Microsoft YaHei UI",9.5F);ForeColor=Ink;BackColor=Color.FromArgb(244,247,246);
         AutoScaleMode=AutoScaleMode.Dpi;AutoScaleDimensions=new SizeF(96,96);

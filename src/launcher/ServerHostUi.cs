@@ -41,7 +41,7 @@ public sealed partial class LanForm {
         var menu=new ContextMenuStrip();trayOpen=new ToolStripMenuItem();trayStop=new ToolStripMenuItem();trayExit=new ToolStripMenuItem();
         trayOpen.Click+=(s,e)=>ShowFromTray();trayStop.Click+=(s,e)=>StopOwnedServer();trayExit.Click+=(s,e)=>{hiddenAfterClose=true;CancelInstallation();StopOwnedServer();if(!sessionActive&&reportTask==null&&!InstallationBusy)Close();else Hide();};
         menu.Items.AddRange(new ToolStripItem[]{trayOpen,trayStop,new ToolStripSeparator(),trayExit});
-        tray=new NotifyIcon{Icon=SystemIcons.Application,Text="Insurgency: Heavy Combat",ContextMenuStrip=menu};tray.DoubleClick+=(s,e)=>ShowFromTray();
+        tray=new NotifyIcon{Icon=SystemIcons.Application,Text="Insurgency: Heavy Combat Overhaul",ContextMenuStrip=menu};tray.DoubleClick+=(s,e)=>ShowFromTray();
     }
     private void ShowFromTray(){hiddenAfterClose=false;Show();WindowState=FormWindowState.Normal;Activate();}
     private void ValidateSession(bool host,bool client){
