@@ -19,7 +19,7 @@ jobs:
         run: ./scripts/package.ps1 -Version 1.1.0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Insurgency-LAN-Tactical-1.1.0-windows
+          name: Insurgency-Heavy-Combat-1.1.0-windows
           path: |
             dist/*.zip
             dist/SHA256SUMS.txt

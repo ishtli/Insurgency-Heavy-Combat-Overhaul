@@ -1,10 +1,118 @@
-# Insurgency LAN Tactical / 叛乱局域网战术版
+# Insurgency: Heavy Combat / 叛乱：鏖战
 
-[中文说明](#中文说明) · [English](#english) · [下载 / Releases](https://github.com/ishtli/Insurgency-LAN-Tactical/releases)
+COOP Checkpoint Overhaul: Intense Combat Against Smarter, Harsher AI | More Grenades & Suppressive Fire | Play Solo, Host LAN Co-op or Run a Dedicated Server
 
-1.1.0：[本版变化](docs/RELEASE_NOTES_1.1.0.md) · [AI 难度设计](docs/AI_BALANCE.md) · [实际验证与限制](docs/VALIDATION_1.1.0.md)
+合作检查点模式大改｜与更智能、更凶悍的敌方 AI 激战，体验更密集的手雷与火力压制｜本地单人、局域网合作、独立开服
+
+[English](#english) · [中文说明](#中文说明) · [Windows ZIP / 下载](https://github.com/ishtli/Insurgency-Heavy-Combat/releases/latest) · [ModDB](https://www.moddb.com/mods/insurgency-lan-tactical) · [Gameplay / 实机演示](https://youtu.be/UuXXtr9oeoQ)
+
+## English
+
+In this Checkpoint mod for Insurgency (2014), enemy bots listen for gunfire and share your last known position. Some keep firing at the corner you just left while others throw grenades. Move out of sight and their information can go stale. You can raise tactical difficulty without making the bots more accurate.
+
+Play solo on your PC, start a LAN game or run a dedicated server without launching the game client. **Friendly AI is unfinished. Following and cover are still unreliable.**
+
+Anyone can fork, modify, maintain and distribute the project code under [GPL-3.0-or-later](LICENSE). Third-party work keeps its original licenses and credits. The v1.1.0 download still uses the former name, Insurgency LAN Tactical.
+
+### Steam Workshop support
+
+Subscribe to these four Steam Workshop items and let Steam finish downloading them. The launcher reads the local subscriptions after **Refresh Downloads** and generates runtime adapter settings; it does not execute subscribed CFG files or modify the downloaded items.
+
+| Workshop item | Subscribe | Used for |
+| --- | --- | --- |
+| 35 Angry Bots | [Steam Workshop 859127166](https://steamcommunity.com/sharedfiles/filedetails/?id=859127166) | Base gameplay, equipment and assets |
+| Realistic bots | [Steam Workshop 3754471128](https://steamcommunity.com/sharedfiles/filedetails/?id=3754471128) | Bounded perception parameters |
+| BR.1 – 35 Angry Bots Patch | [Steam Workshop 1494536195](https://steamcommunity.com/sharedfiles/filedetails/?id=1494536195) | Enemy loadout definitions |
+| TCE – The Co-Op Experience | [Steam Workshop 2752265980](https://steamcommunity.com/sharedfiles/filedetails/?id=2752265980) | Weapon categories and behavior definitions |
+
+The ZIP does not redistribute game or Workshop assets. This project has no separate Workshop ID, and automatic distribution of its generated adapter to another client has not passed two-client testing. See [DEPENDENCIES.md](docs/DEPENDENCIES.md) for sources and licenses.
+
+### Project and features
+
+**Insurgency: Heavy Combat 1.1.0** is a Windows launcher and SourceMod gameplay helper for **Insurgency (2014), Steam App 222880**. It builds on the public 35 Angry Bots Workshop package. This is not a Sandstorm mod or an exact reproduction of a private server.
+
+The project prioritizes locally tested single-player co-op. A 1–4 player LAN workflow is intended, but multi-client resource distribution and every map's restart/spawn behavior are not fully validated.
+
+New in 1.1.0: the status panel shows separate **defense-success remaining time** and **enemy-occupation remaining time**, with pause reasons. Living human players or friendly Bots count as defenders; a contested or empty point pauses both clocks. Success uses the current native counterattack duration; enemy-exclusive occupation retains its separate 180-second failure threshold. Shooting 0–10 and Tactics 0–6 remain independent (default 3 / 4). The read-only gameplay `Default` uses friendly supply 25, enhanced enemy supply 32, **flash : frag 1 : 2, bullet damage 100%, frag damage 50%**. Ratios 1:1, 3:4, 4:3, 1:2, 2:1, 1:3 and 3:1 affect both enemy loadout preference and selection. Finite inventory slots are rounded; unavailable types fall back. Friendlies prefer frags independently. Damage percentages accept 0–100 and only scale the specified enemy damage against the security team.
+
+New human arrivals deploy after choosing a class/loadout, inheriting the highest remaining quota among existing humans. Reconnecting identities retain their own quota. Humans plus friendly Bots are capped at four; human arrivals displace Bots. Friendly Bots remain capped at two.
+
+- Checkpoint map selection, saved profiles with readable JSON filenames, load/save/import/export/delete, independent AI difficulty, enemy count and friendly bots. The default profile is `TacticalRehearsal-Main`: Contact, 20 enemies, 2 friendlies, shooting 3, tactics 4, 10 rounds, 5 extra starting lives, carry the highest allowance, and +1 life per retry. Friendly fire, virtual LAN compatibility and logs are on.
+- Native AB shooting 0–3 and softer-to-stronger custom shooting 4–10. Accuracy is remapped upward by two grades below 10; reaction is never slower than the former grade-5 floor. **`impossible`** retains the top aim parameters; human skill equivalence is not claimed.
+- Independent **Shooting 0–10** and **Tactics 0–6** selectors and votes. Changing one preserves the other. Native shooting 0–3 can use every enhanced tactical grade without enabling the custom aiming controller. Tactical 0 is the lowest enhanced grade, not an off switch. Old tactical 4–10 is displayed as 0–6 while preserving saved behavior.
+- Individual extra-respawn quotas, opening allowance 0–10, fixed or highest-allocated quota at the next objective.
+- Failed attacks and defenses restart the attack on that objective, add the configured allowance and refill personal quotas. Attack-to-defense preserves remaining lives.
+- Persistent HP, armor tier, enemy count, lives and objective status; kill confirmation only.
+- Enemy-exclusive defense timer, votes, friendly-bot management and safer fallback spawn locations.
+- Collision/ground-checked local recovery for blocked bots, preserving known cover. At most two informed enemies attempt a short post-blast push, with difficulty-dependent delay and aborts for blocked routes or incoming fire.
+- Friendly shooting grades map enemy 4/5/6 to friend 4, then enemy 7/8/9/10 to friend 5/6/7/8. Follow and gun cover take priority. A route corridor permits side lanes and shortcuts; predictive spacing, yielding and bounded backtracking avoid crowding without larger collision hulls. Rear/side sectors retain coverage. Committed throws use stock voice plus text warning about 0.1 seconds before actual release. Friendlies prioritize frags. Landing-point clearance considers current teammate positions, not a blast exclusion radius or future player movement.
+- A home-page logging switch, actor states and AI decision/grenade events, automatic 64 MiB rotation and one ZIP export containing all same-session parts and offline summaries. No automatic uploads.
+
+Friendly and enemy reports stay within their teams. Sight and direct-aim detection honor physical obstruction, smoke and flash; shared positions are snapshots. Unprimed throws can switch to self-defense; primed throws keep command ownership through release. Enemy preparation is queued with two slots, released at actual throw, preserving gun cover without consuming cooldown while waiting.
+
+**Friendly AI remains unfinished; following and cover are still under development.** Ground-loot protection preserves a human player’s current firearms while native grenade pickup remains available. Friendly following combines engine navigation, physically connected points from the leader’s grounded route and reachable nearby positions on the correct floor.
+
+Friendly per-bot shooting follows the grade mapping above; native cvars remain global. Buy plans are clipped to the selected friendly budget before native purchase, then per-client totals are normalized; defaults are 25 for friendlies and 32 for enhanced enemies. Version 1.0.9 isolated-server inventory checks found three frags/one flash and 25 supply for friends. Enemy capacity varies by role/carrier. Human players can edit their kits. Follow feel, audible warnings and complex multi-map engagements still require human checks; see the 1.0.5 validation record.
+
+The settings tab shows required dependency status/source links on the left and functional sections in one scrollable right pane. Required modules stay enabled; hidden AI knobs are normalized on profile load. Only one enhanced-enemy supply control is exposed.
+
+### Installation
+
+1. Download the **Windows release ZIP** from [Releases](https://github.com/ishtli/Insurgency-Heavy-Combat/releases) and extract the entire folder. GitHub's source ZIP is not a ready-to-run build.
+2. Install the original game and subscribe to the four Workshop items linked above.
+3. Open `InsurgencyLAN.exe`, choose **Install / Repair → Check environment**, then **Install / Repair Server** if needed. The launcher downloads Valve server files and verified official Metamod/SourceMod archives, then deploys bundled plugins. Progress and cancellation are in the same tab; no setup script is required.
+4. Return home, refresh downloads, confirm dependencies, choose a Checkpoint map and start a local room. Routine play requires no game-console commands.
+
+Existing servers can be selected on the installation tab. Repair reuses downloads, preserves settings and backs up replaced files. Cross-drive mounts use a persistent server-side cache, refreshed when Steam updates the source files. File checks do not replace an actual launch test.
+
+See [INSTALL.md](docs/INSTALL.md) for an existing server or custom path. Select **English** at the top right to switch the launcher immediately; the preference is stored separately from gameplay profiles. Pages, settings, messages and newly generated review summaries are localized. In-game HUD/chat strings are not fully translated by this release. Display settings remain untouched.
+
+### Dependencies
+
+Server runtime archives are not redistributed. SuicideBomber is included with its MIT source and notice.
+
+No external medical plugin is required. Native and enhanced theaters use non-medical equipment and retain suicide bombers. Legacy profiles migrate without deleting owner plugin files or modifying Workshop originals.
+
+### Profiles, networking and logs
+
+The home page contains only opening lives, retry increment and fixed/highest quota selection. Advanced options and the module toggle remain under module settings; disabling the module grays out the home controls without erasing values.
+
+Opening presets live in `presets/`; gameplay configurations live in `presets/gameplay/`. Loading either leaves the other page unchanged. `Default` is embedded and read-only; use **New Copy** to edit it. The logging switch belongs to opening presets. Legacy whole-profile files can be loaded on the home page for opening settings or imported on page two for gameplay settings. Existing non-default Main gameplay is preserved as a separate migrated configuration at startup. Close the old room and launcher, then copy the entire old `presets/` tree into the new folder when upgrading.
+
+Choose **Server only / Status → Start Server Only** to host without starting a client. It uses both pages' current settings and monitors process health, map, population, FPS, memory and uptime. Closing the launcher window hides it to the tray and keeps monitoring. Use **Stop Server** or the tray's stop-and-exit action to end the room. You can launch a client and join later; exiting it leaves this independent server running. The original home-page one-click mode still stops its server when its client exits.
+
+The highest quota is the largest **allocated** allowance reached on this map, including retry bonuses, not the unused remainder. Personal respawn defaults to 7 seconds; friendly bots do not determine human-team retry eligibility.
+
+**LAN server settings** provides interface selection and address/join-link copying. Use the game's LAN browser on a physical LAN, or a reachable IP/link over Tailscale, which does not carry LAN broadcasts automatically. Friends do not need the launcher, but complete second-client adapter distribution remains unverified. Do not expose RCON publicly.
+
+Manage map subscriptions/downloads in the game or Steam Workshop, then refresh downloads on the home tab. There is no fixed recommendation list. Missing maps from old presets retain their name and are flagged before launch.
+
+Per-map logs are under `insurgency/addons/sourcemod/data/lan-replays` in the server directory. The launcher can generate/read offline summaries. Logs avoid player names, SteamIDs, IPs, chat and RCON passwords. Damage events, shotgun pellets and sampled shots have different counting semantics; see [REPLAY.md](docs/REPLAY.md).
+
+### Build, package and license
+
+On Windows with .NET Framework 4.x and PowerShell:
+
+```powershell
+.\scripts\build.ps1 -SelfTest
+.\scripts\package.ps1 -Version 1.1.0
+```
+
+The build downloads a pinned official SourceMod SDK when no local scripting path is provided. `dist/` contains the complete Windows ZIP and SHA-256 checksum. The release omits personal profiles, server paths, logs, credentials and game/Workshop assets.
+
+CI builds, self-tests and packages on Windows. Automated checks do not establish real in-game balance, full-map correctness or multi-client compatibility. Report reproducible issues without exposing private logs or credentials.
+
+Project code: [GPL-3.0-or-later](LICENSE). SuicideBomber: [MIT](LICENSES/SuicideBomber-MIT.txt). Upstream gamedata, SourceMod notices and all external dependencies are listed in [DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ## 中文说明
+
+在《叛乱》（2014）的 Checkpoint 模式中，敌方 AI 会听声辨位，共享最后一次发现你的位置。你刚离开拐角，子弹还在往那面墙上打，手雷也跟着到了。悄悄转移后，敌人可能会扑空。战术难度和枪法可以分开调。
+
+支持本地单人、局域网合作，也可以只开服务器，房主无需进入游戏。**AI 队友尚未完善，跟随与掩护仍不稳定。**
+
+任何人都可以按 [GPL-3.0-or-later](LICENSE) 接手、修改、维护和分发项目代码。第三方作品保留原署名和许可。1.1.0 下载包仍沿用旧名「叛乱局域网战术版」。
+
+1.1.0：[本版变化](docs/RELEASE_NOTES_1.1.0.md) · [AI 难度设计](docs/AI_BALANCE.md) · [实际验证与限制](docs/VALIDATION_1.1.0.md)
 
 ### 创意工坊支持
 
@@ -63,7 +171,7 @@ Windows 上的 **Insurgency 2014** 本地合作启动器与 SourceMod 战术辅�
 
 ### 下载与第一次安装
 
-1. 从 [Releases](https://github.com/ishtli/Insurgency-LAN-Tactical/releases) 下载 **Windows 发布 ZIP**，完整解压。不要只取出 EXE，也不要把 GitHub 的 `Source code.zip` 当成成品。
+1. 从 [Releases](https://github.com/ishtli/Insurgency-Heavy-Combat/releases) 下载 **Windows 发布 ZIP**，完整解压。不要只取出 EXE，也不要把 GitHub 的 `Source code.zip` 当成成品。
 2. 安装正版游戏与 Steam，订阅下表的工坊内容，等待下载完成。
 3. 运行 `InsurgencyLAN.exe`，点击右上角 **安装 / 修复**，先“检查环境”，需要时点击“一键安装 / 修复”。首次会从 Valve 下载数 GB 的服务端文件，再安装官方 Metamod / SourceMod 和配套插件。进度、结果与取消按钮都在页面内，无需运行安装脚本。
 4. 回到首页，点“刷新下载”，确认依赖齐备，加载 `TacticalRehearsal-Main`，选择 Checkpoint 地图，再点“开始本地游戏 / 开局域网房”。日常开局不需要游戏控制台。
@@ -121,100 +229,8 @@ CI 执行 Windows 构建、自测与干净打包。数学、模拟与界面自�
 
 ### 问题反馈与许可
 
-在 [Issues](https://github.com/ishtli/Insurgency-LAN-Tactical/issues) 提供版本、地图、难度、模组开关、复现步骤。先查看日志内容再决定是否公开附上；不要提交密码、身份信息或未经检查的完整控制台日志。
+在 [Issues](https://github.com/ishtli/Insurgency-Heavy-Combat/issues) 提供版本、地图、难度、模组开关、复现步骤。先查看日志内容再决定是否公开附上；不要提交密码、身份信息或未经检查的完整控制台日志。
 
 本项目代码采用 [GPL-3.0-or-later](LICENSE)。SuicideBomber 保留 [MIT 许可](LICENSES/SuicideBomber-MIT.txt)，gamedata 和 SourceMod 相关声明见 [依赖说明](docs/DEPENDENCIES.md)。工坊内容、游戏和其他外部项目保留各自权利；本仓库不是它们的官方发布渠道。
 
 ---
-
-## English
-
-### Steam Workshop support
-
-Subscribe to these four Steam Workshop items and let Steam finish downloading them. The launcher reads the local subscriptions after **Refresh Downloads** and generates runtime adapter settings; it does not execute subscribed CFG files or modify the downloaded items.
-
-| Workshop item | Subscribe | Used for |
-| --- | --- | --- |
-| 35 Angry Bots | [Steam Workshop 859127166](https://steamcommunity.com/sharedfiles/filedetails/?id=859127166) | Base gameplay, equipment and assets |
-| Realistic bots | [Steam Workshop 3754471128](https://steamcommunity.com/sharedfiles/filedetails/?id=3754471128) | Bounded perception parameters |
-| BR.1 – 35 Angry Bots Patch | [Steam Workshop 1494536195](https://steamcommunity.com/sharedfiles/filedetails/?id=1494536195) | Enemy loadout definitions |
-| TCE – The Co-Op Experience | [Steam Workshop 2752265980](https://steamcommunity.com/sharedfiles/filedetails/?id=2752265980) | Weapon categories and behavior definitions |
-
-The ZIP does not redistribute game or Workshop assets. This project has no separate Workshop ID, and automatic distribution of its generated adapter to another client has not passed two-client testing. See [DEPENDENCIES.md](docs/DEPENDENCIES.md) for sources and licenses.
-
-### Project and features
-
-**Insurgency LAN Tactical 1.1.0** is a Windows launcher and SourceMod gameplay helper for **Insurgency (2014), Steam App 222880**. It builds on the public 35 Angry Bots Workshop package. This is not a Sandstorm mod or an exact reproduction of a private server.
-
-The project prioritizes locally tested single-player co-op. A 1–4 player LAN workflow is intended, but multi-client resource distribution and every map's restart/spawn behavior are not fully validated.
-
-New in 1.1.0: the status panel shows separate **defense-success remaining time** and **enemy-occupation remaining time**, with pause reasons. Living human players or friendly Bots count as defenders; a contested or empty point pauses both clocks. Success uses the current native counterattack duration; enemy-exclusive occupation retains its separate 180-second failure threshold. Shooting 0–10 and Tactics 0–6 remain independent (default 3 / 4). The read-only gameplay `Default` uses friendly supply 25, enhanced enemy supply 32, **flash : frag 1 : 2, bullet damage 100%, frag damage 50%**. Ratios 1:1, 3:4, 4:3, 1:2, 2:1, 1:3 and 3:1 affect both enemy loadout preference and selection. Finite inventory slots are rounded; unavailable types fall back. Friendlies prefer frags independently. Damage percentages accept 0–100 and only scale the specified enemy damage against the security team.
-
-New human arrivals deploy after choosing a class/loadout, inheriting the highest remaining quota among existing humans. Reconnecting identities retain their own quota. Humans plus friendly Bots are capped at four; human arrivals displace Bots. Friendly Bots remain capped at two.
-
-- Checkpoint map selection, saved profiles with readable JSON filenames, load/save/import/export/delete, independent AI difficulty, enemy count and friendly bots. The default profile is `TacticalRehearsal-Main`: Contact, 20 enemies, 2 friendlies, shooting 3, tactics 4, 10 rounds, 5 extra starting lives, carry the highest allowance, and +1 life per retry. Friendly fire, virtual LAN compatibility and logs are on.
-- Native AB shooting 0–3 and softer-to-stronger custom shooting 4–10. Accuracy is remapped upward by two grades below 10; reaction is never slower than the former grade-5 floor. **`impossible`** retains the top aim parameters; human skill equivalence is not claimed.
-- Independent **Shooting 0–10** and **Tactics 0–6** selectors and votes. Changing one preserves the other. Native shooting 0–3 can use every enhanced tactical grade without enabling the custom aiming controller. Tactical 0 is the lowest enhanced grade, not an off switch. Old tactical 4–10 is displayed as 0–6 while preserving saved behavior.
-- Individual extra-respawn quotas, opening allowance 0–10, fixed or highest-allocated quota at the next objective.
-- Failed attacks and defenses restart the attack on that objective, add the configured allowance and refill personal quotas. Attack-to-defense preserves remaining lives.
-- Persistent HP, armor tier, enemy count, lives and objective status; kill confirmation only.
-- Enemy-exclusive defense timer, votes, friendly-bot management and safer fallback spawn locations.
-- Collision/ground-checked local recovery for blocked bots, preserving known cover. At most two informed enemies attempt a short post-blast push, with difficulty-dependent delay and aborts for blocked routes or incoming fire.
-- Friendly shooting grades map enemy 4/5/6 to friend 4, then enemy 7/8/9/10 to friend 5/6/7/8. Follow and gun cover take priority. A route corridor permits side lanes and shortcuts; predictive spacing, yielding and bounded backtracking avoid crowding without larger collision hulls. Rear/side sectors retain coverage. Committed throws use stock voice plus text warning about 0.1 seconds before actual release. Friendlies prioritize frags. Landing-point clearance considers current teammate positions, not a blast exclusion radius or future player movement.
-- A home-page logging switch, actor states and AI decision/grenade events, automatic 64 MiB rotation and one ZIP export containing all same-session parts and offline summaries. No automatic uploads.
-
-Friendly and enemy reports stay within their teams. Sight and direct-aim detection honor physical obstruction, smoke and flash; shared positions are snapshots. Unprimed throws can switch to self-defense; primed throws keep command ownership through release. Enemy preparation is queued with two slots, released at actual throw, preserving gun cover without consuming cooldown while waiting.
-
-**Friendly AI remains unfinished; following and cover are still under development.** Ground-loot protection preserves a human player’s current firearms while native grenade pickup remains available. Friendly following combines engine navigation, physically connected points from the leader’s grounded route and reachable nearby positions on the correct floor.
-
-Friendly per-bot shooting follows the grade mapping above; native cvars remain global. Buy plans are clipped to the selected friendly budget before native purchase, then per-client totals are normalized; defaults are 25 for friendlies and 32 for enhanced enemies. Version 1.0.9 isolated-server inventory checks found three frags/one flash and 25 supply for friends. Enemy capacity varies by role/carrier. Human players can edit their kits. Follow feel, audible warnings and complex multi-map engagements still require human checks; see the 1.0.5 validation record.
-
-The settings tab shows required dependency status/source links on the left and functional sections in one scrollable right pane. Required modules stay enabled; hidden AI knobs are normalized on profile load. Only one enhanced-enemy supply control is exposed.
-
-### Installation
-
-1. Download the **Windows release ZIP** from [Releases](https://github.com/ishtli/Insurgency-LAN-Tactical/releases) and extract the entire folder. GitHub's source ZIP is not a ready-to-run build.
-2. Install the original game and subscribe to the four Workshop items linked above.
-3. Open `InsurgencyLAN.exe`, choose **Install / Repair → Check environment**, then **Install / Repair Server** if needed. The launcher downloads Valve server files and verified official Metamod/SourceMod archives, then deploys bundled plugins. Progress and cancellation are in the same tab; no setup script is required.
-4. Return home, refresh downloads, confirm dependencies, choose a Checkpoint map and start a local room. Routine play requires no game-console commands.
-
-Existing servers can be selected on the installation tab. Repair reuses downloads, preserves settings and backs up replaced files. Cross-drive mounts use a persistent server-side cache, refreshed when Steam updates the source files. File checks do not replace an actual launch test.
-
-See [INSTALL.md](docs/INSTALL.md) for an existing server or custom path. Select **English** at the top right to switch the launcher immediately; the preference is stored separately from gameplay profiles. Pages, settings, messages and newly generated review summaries are localized. In-game HUD/chat strings are not fully translated by this release. Display settings remain untouched.
-
-### Dependencies
-
-Server runtime archives are not redistributed. SuicideBomber is included with its MIT source and notice.
-
-No external medical plugin is required. Native and enhanced theaters use non-medical equipment and retain suicide bombers. Legacy profiles migrate without deleting owner plugin files or modifying Workshop originals.
-
-### Profiles, networking and logs
-
-The home page contains only opening lives, retry increment and fixed/highest quota selection. Advanced options and the module toggle remain under module settings; disabling the module grays out the home controls without erasing values.
-
-Opening presets live in `presets/`; gameplay configurations live in `presets/gameplay/`. Loading either leaves the other page unchanged. `Default` is embedded and read-only; use **New Copy** to edit it. The logging switch belongs to opening presets. Legacy whole-profile files can be loaded on the home page for opening settings or imported on page two for gameplay settings. Existing non-default Main gameplay is preserved as a separate migrated configuration at startup. Close the old room and launcher, then copy the entire old `presets/` tree into the new folder when upgrading.
-
-Choose **Server only / Status → Start Server Only** to host without starting a client. It uses both pages' current settings and monitors process health, map, population, FPS, memory and uptime. Closing the launcher window hides it to the tray and keeps monitoring. Use **Stop Server** or the tray's stop-and-exit action to end the room. You can launch a client and join later; exiting it leaves this independent server running. The original home-page one-click mode still stops its server when its client exits.
-
-The highest quota is the largest **allocated** allowance reached on this map, including retry bonuses, not the unused remainder. Personal respawn defaults to 7 seconds; friendly bots do not determine human-team retry eligibility.
-
-**LAN server settings** provides interface selection and address/join-link copying. Use the game's LAN browser on a physical LAN, or a reachable IP/link over Tailscale, which does not carry LAN broadcasts automatically. Friends do not need the launcher, but complete second-client adapter distribution remains unverified. Do not expose RCON publicly.
-
-Manage map subscriptions/downloads in the game or Steam Workshop, then refresh downloads on the home tab. There is no fixed recommendation list. Missing maps from old presets retain their name and are flagged before launch.
-
-Per-map logs are under `insurgency/addons/sourcemod/data/lan-replays` in the server directory. The launcher can generate/read offline summaries. Logs avoid player names, SteamIDs, IPs, chat and RCON passwords. Damage events, shotgun pellets and sampled shots have different counting semantics; see [REPLAY.md](docs/REPLAY.md).
-
-### Build, package and license
-
-On Windows with .NET Framework 4.x and PowerShell:
-
-```powershell
-.\scripts\build.ps1 -SelfTest
-.\scripts\package.ps1 -Version 1.1.0
-```
-
-The build downloads a pinned official SourceMod SDK when no local scripting path is provided. `dist/` contains the complete Windows ZIP and SHA-256 checksum. The release omits personal profiles, server paths, logs, credentials and game/Workshop assets.
-
-CI builds, self-tests and packages on Windows. Automated checks do not establish real in-game balance, full-map correctness or multi-client compatibility. Report reproducible issues without exposing private logs or credentials.
-
-Project code: [GPL-3.0-or-later](LICENSE). SuicideBomber: [MIT](LICENSES/SuicideBomber-MIT.txt). Upstream gamedata, SourceMod notices and all external dependencies are listed in [DEPENDENCIES.md](docs/DEPENDENCIES.md).

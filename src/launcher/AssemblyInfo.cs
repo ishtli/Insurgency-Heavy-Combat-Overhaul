@@ -1,5 +1,5 @@
 using System.Reflection;
-[assembly: AssemblyTitle("Insurgency LAN Tactical")]
-[assembly: AssemblyDescription("Insurgency 2014 local cooperative tactical launcher")]
+[assembly: AssemblyTitle("Insurgency: Heavy Combat")]
+[assembly: AssemblyDescription("Checkpoint overhaul for Insurgency (2014) with solo, LAN co-op and dedicated server hosting")]
 [assembly: AssemblyVersion("1.1.0.0")]
 [assembly: AssemblyFileVersion("1.1.0.0")]

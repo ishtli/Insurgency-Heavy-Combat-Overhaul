@@ -5,7 +5,7 @@ $repo=Split-Path $PSScriptRoot -Parent
 if($Version -notmatch '^\d+\.\d+(?:\.\d+)?$'){throw 'Use a numeric release version'}
 $built=if($BuildDirectory){[IO.Path]::GetFullPath($BuildDirectory)}else{Join-Path $repo 'artifacts\build'}
 $dist=Join-Path $repo 'dist'
-$package=Join-Path $dist ('Insurgency-LAN-Tactical-'+$Version)
+$package=Join-Path $dist ('Insurgency-Heavy-Combat-'+$Version)
 if(Test-Path -LiteralPath $package){throw 'Package directory already exists; use a fresh output/version'}
 foreach($required in @('InsurgencyLAN.exe','server-plugins\tactical_assist.smx','server-plugins\SuicideBomber.smx','server-plugins\gamedata\insurgency.games.txt')){if(-not (Test-Path -LiteralPath (Join-Path $built $required))){throw "Missing build output: $required"}}
 [IO.Directory]::CreateDirectory($package)|Out-Null
