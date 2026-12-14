@@ -4,7 +4,7 @@ COOP Checkpoint Overhaul: Intense Combat Against Smarter, Harsher AI | More Gren
 
 合作检查点模式大改｜与更智能、更凶悍的敌方 AI 激战，体验更密集的手雷与火力压制｜本地单人、局域网合作、独立开服
 
-[English](#english) · [中文说明](#中文说明) · [Windows ZIP / 下载](https://github.com/ishtli/Insurgency-Heavy-Combat-Overhaul/releases/latest) · [ModDB](https://www.moddb.com/mods/insurgency-lan-tactical) · [Gameplay / 实机演示](https://youtu.be/UuXXtr9oeoQ)
+[English](#english) · [中文说明](#中文说明) · [Windows ZIP / 下载](https://github.com/ishtli/Insurgency-Heavy-Combat-Overhaul/releases/latest) · [ModDB](https://www.moddb.com/mods/heavy-combat-overhaul) · [Gameplay / 实机演示](https://youtu.be/UuXXtr9oeoQ)
 
 ## English
 
