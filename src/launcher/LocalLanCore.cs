@@ -52,9 +52,11 @@ public sealed class GameInstall {
 public sealed class LocalContent {
     public readonly HashSet<string> Theaters = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public readonly HashSet<string> Maps = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    public readonly HashSet<string> CheckpointMaps = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public readonly HashSet<string> WorkshopIds = new HashSet<string>();
     public readonly Dictionary<string,List<string>> Packages = new Dictionary<string,List<string>>();
     public readonly Dictionary<string,List<string>> MapArchives = new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
+    public readonly Dictionary<string,List<MapFile>> MapFiles = new Dictionary<string,List<MapFile>>(StringComparer.OrdinalIgnoreCase);
     public readonly List<string> Notes = new List<string>();
     public static LocalContent Scan(GameInstall install, string root) {
         var content = new LocalContent();
@@ -113,20 +115,21 @@ public sealed class LocalContent {
                         if (p.StartsWith("maps/", StringComparison.OrdinalIgnoreCase) && p.EndsWith(".bsp", StringComparison.OrdinalIgnoreCase)) {
                             string name = Path.GetFileNameWithoutExtension(p); if (SafeToken(name)) {
                                 content.Maps.Add(name);
-                                if(IsMapArchive(entries)&&entries.Any(n=>String.Equals(n.Path.Replace('\\','/'),"maps/"+name+".nav",StringComparison.OrdinalIgnoreCase))&&!content.MapArchives.ContainsKey(name))content.MapArchives[name]=archiveFiles;
+                                CommunityMaps.RegisterArchive(content,name,entries,archiveFiles);
                             }
                         }
                     }
                 } catch (Exception ex) { content.Notes.Add(Path.GetFileName(archive) + ": " + ex.Message); }
             }
         }
+        foreach(string dir in dirs.Distinct(StringComparer.OrdinalIgnoreCase)) {
+            try{CommunityMaps.ScanLoose(content,dir);}catch(Exception ex){content.Notes.Add(Path.GetFileName(dir)+": "+ex.Message);}
+        }
         return content;
     }
     public static bool SafeToken(string s) { return s != null && Regex.IsMatch(s, @"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,110}$") && !s.Contains(".."); }
     public static bool IsMapArchive(IEnumerable<VpkEntry> entries){
-        string[] roots={"maps/","materials/","models/","sound/","resource/overviews/"};
-        string[] extensions={".bsp",".nav",".txt",".res",".vtf",".vmt",".mdl",".vvd",".vtx",".phy",".ani",".wav",".mp3",".ogg",".dds"};
-        return entries.All(e=>{string path=e.Path.Replace('\\','/');return !path.Contains("..")&&roots.Any(r=>path.StartsWith(r,StringComparison.OrdinalIgnoreCase))&&extensions.Contains(Path.GetExtension(path),StringComparer.OrdinalIgnoreCase);});
+        return entries.All(e=>CommunityMaps.SafeAsset(e.Path.Replace('\\','/')));
     }
 }
 
@@ -165,7 +168,7 @@ public sealed class MapSpec {
         };
         maps.RemoveAll(m=>!c.Maps.Contains(m.Token));
         var existing = new HashSet<string>(maps.Select(m => m.Token), StringComparer.OrdinalIgnoreCase);
-        foreach (string token in c.Maps.OrderBy(x=>x)) if (token.IndexOf("coop", StringComparison.OrdinalIgnoreCase) >= 0 && existing.Add(token)) maps.Add(new MapSpec {Name=token + " · 已下载", Token=token});
+        foreach (string token in c.CheckpointMaps.OrderBy(x=>x,StringComparer.OrdinalIgnoreCase)) if(c.Maps.Contains(token)&&existing.Add(token)) maps.Add(new MapSpec {Name=token + " · 已下载", Token=token});
         return maps;
     }
 }
@@ -219,7 +222,7 @@ public static class ClientUi {
 
 public static class LanSession {
     private const string Marker = "InsurgencyLocalLan-v1";
-    public static readonly string[] ManagedFiles = { "owner.txt", "mounts.txt", "codex_checkpoint_mapcycle.txt", "codex_subscribed_file_ids.txt", @"cfg\codex_lan_rules.cfg", @"cfg\codex_lan_boot.cfg", @"cfg\server_checkpoint.cfg", @"cfg\codex_ai_sources.cfg", @"cfg\codex_live_ai.cfg", @"sound\sound.cache", @"scripts\hudlayout.res", @"scripts\theaters\codex_ai.theater", @"scripts\theaters\codex_ai_checkpoint.theater", @"scripts\theaters\codex_ai_coop_shared.theater", @"scripts\theaters\codex_native.theater", @"scripts\theaters\codex_native_checkpoint.theater", @"scripts\theaters\codex_native_coop_shared.theater", @"resource\clientscheme.res", @"resource\gameui_english.txt", @"resource\gameui_schinese.txt", @"resource\gameui_tchinese.txt" };
+    public static readonly string[] ManagedFiles = { "owner.txt", "mounts.txt", "map-files.txt", "codex_checkpoint_mapcycle.txt", "codex_subscribed_file_ids.txt", @"cfg\codex_lan_rules.cfg", @"cfg\codex_lan_boot.cfg", @"cfg\server_checkpoint.cfg", @"cfg\codex_ai_sources.cfg", @"cfg\codex_live_ai.cfg", @"sound\sound.cache", @"scripts\hudlayout.res", @"scripts\theaters\codex_ai.theater", @"scripts\theaters\codex_ai_checkpoint.theater", @"scripts\theaters\codex_ai_coop_shared.theater", @"scripts\theaters\codex_native.theater", @"scripts\theaters\codex_native_checkpoint.theater", @"scripts\theaters\codex_native_coop_shared.theater", @"resource\clientscheme.res", @"resource\gameui_english.txt", @"resource\gameui_schinese.txt", @"resource\gameui_tchinese.txt" };
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
     private static extern bool CreateHardLink(string newFile,string existingFile,IntPtr reserved);
     public static bool GameRunning() { return Process.GetProcessesByName("insurgency").Length > 0 || Process.GetProcessesByName("insurgency_x64").Length > 0; }
@@ -288,7 +291,7 @@ public static class LanSession {
     public static void WriteWorkshopList(string root,ModSpec mod,string map,LocalContent content){
         string dir=SessionDir(root);CheckLocation(root,dir);var ids=new List<string>();
         foreach(string id in mod.Requirements){if(!Regex.IsMatch(id,@"\A[0-9]{1,20}\z"))throw new IOException("无效工坊依赖编号。");if(!ids.Contains(id))ids.Add(id);}
-        if(content!=null&&content.MapArchives.ContainsKey(map))foreach(string path in content.MapArchives[map]){
+        if(content!=null)foreach(string path in CommunityMaps.Sources(content,map)){
             Match item=Regex.Match(Path.GetFullPath(path),@"[\\/]workshop[\\/]content[\\/]222880[\\/](?<id>[0-9]{1,20})[\\/]",RegexOptions.IgnoreCase);if(item.Success&&!ids.Contains(item.Groups["id"].Value))ids.Add(item.Groups["id"].Value);
         }
         File.WriteAllText(Path.Combine(dir,"codex_subscribed_file_ids.txt"),String.Join("\n",ids)+(ids.Count>0?"\n":""),Encoding.ASCII);
@@ -311,20 +314,25 @@ public static class LanSession {
     public static bool MapReady(string root,string map,LocalContent content){
         if(!LocalContent.SafeToken(map))return false;
         if(File.Exists(Path.Combine(root,@"insurgency\maps",map+".bsp")))return true;
-        return content.MapArchives.ContainsKey(map)&&content.MapArchives[map].Count>0&&content.MapArchives[map].All(File.Exists);
+        var sources=CommunityMaps.Sources(content,map).ToArray();
+        return sources.Length>0&&sources.All(File.Exists);
     }
     public static void MountMap(string root,string map,LocalContent content,System.Threading.CancellationToken cancellation=default(System.Threading.CancellationToken)){
         if(!LocalContent.SafeToken(map))throw new ArgumentException("地图名称无效");
-        if(File.Exists(Path.Combine(root,@"insurgency\maps",map+".bsp")))return;
         if(!MapReady(root,map,content))throw new IOException("服务端缺少这张地图的完整地图包和导航资源："+map);
         string dir=SessionDir(root);CheckLocation(root,dir);
         if(!File.Exists(Path.Combine(dir,"owner.txt"))||File.ReadAllText(Path.Combine(dir,"owner.txt"))!=Marker)throw new IOException("本次配置尚未准备完成");
-        foreach(string source in content.MapArchives[map]){
-            string name="zz_codex_lan_map_"+map+"_"+Path.GetFileName(source),destination=Path.Combine(Path.GetDirectoryName(dir),name);
-            if(File.Exists(destination))throw new IOException("临时地图资源名称已存在，请先清理："+name);
-            File.AppendAllText(Path.Combine(dir,"mounts.txt"),name+"\n",Encoding.UTF8);
-            ResourceMount.Mount(root,source,destination,cancellation);
+        if(!File.Exists(Path.Combine(root,@"insurgency\maps",map+".bsp"))) {
+            if(content.MapFiles.ContainsKey(map))CommunityMaps.MountFiles(dir,content.MapFiles[map],cancellation);
+            else foreach(string source in content.MapArchives[map]){
+                string name="zz_codex_lan_map_"+map+"_"+Path.GetFileName(source),destination=Path.Combine(Path.GetDirectoryName(dir),name);
+                if(File.Exists(destination))throw new IOException("临时地图资源名称已存在，请先清理："+name);
+                File.AppendAllText(Path.Combine(dir,"mounts.txt"),name+"\n",Encoding.UTF8);
+                ResourceMount.Mount(root,source,destination,cancellation);
+            }
         }
+        string cycle=Path.Combine(dir,"codex_checkpoint_mapcycle.txt"),entry=map+" checkpoint";
+        if(!File.ReadAllLines(cycle).Contains(entry,StringComparer.OrdinalIgnoreCase))File.AppendAllText(cycle,entry+"\n",Encoding.ASCII);
     }
     public static void Cleanup(string root) {
         string dir = SessionDir(root); CheckLocation(root, dir);
@@ -332,10 +340,12 @@ public static class LanSession {
         string owner = Path.Combine(dir, "owner.txt");
         if (!File.Exists(owner) || File.ReadAllText(owner) != Marker) throw new IOException("目录不属于本启动器，未执行清理：" + dir);
         var allowed = new HashSet<string>(ManagedFiles.Select(p=>Path.GetFullPath(Path.Combine(dir,p))), StringComparer.OrdinalIgnoreCase);
+        var mapFiles=CommunityMaps.MountedFiles(dir);allowed.UnionWith(mapFiles);
         foreach (string file in Directory.GetFiles(dir, "*", SearchOption.AllDirectories)) {
             if (!allowed.Contains(Path.GetFullPath(file)) || (File.GetAttributes(file)&FileAttributes.ReparsePoint)!=0) throw new IOException("配置目录中有其他文件，保留原目录：" + dir);
         }
-        var managedDirs=new[]{"cfg","sound",@"scripts\theaters","scripts","resource"}.Select(n=>Path.Combine(dir,n)).ToArray();
+        var managedDirs=new HashSet<string>(new[]{"cfg","sound",@"scripts\theaters","scripts","resource"}.Select(n=>Path.Combine(dir,n)),StringComparer.OrdinalIgnoreCase);
+        foreach(string file in mapFiles)for(string parent=Path.GetDirectoryName(file);!String.Equals(parent,dir,StringComparison.OrdinalIgnoreCase);parent=Path.GetDirectoryName(parent))managedDirs.Add(parent);
         foreach(string child in Directory.GetDirectories(dir,"*",SearchOption.AllDirectories))if(!managedDirs.Contains(child,StringComparer.OrdinalIgnoreCase)||(File.GetAttributes(child)&FileAttributes.ReparsePoint)!=0)throw new IOException("发现其他目录或链接，未执行清理");
         string mounts=Path.Combine(dir,"mounts.txt"),custom=Path.GetDirectoryName(dir);
         var links=new List<string>();
@@ -351,8 +361,9 @@ public static class LanSession {
             links.Add(cache);
         }
         foreach(string link in links)if(File.Exists(link))File.Delete(link);
+        foreach(string file in mapFiles)if(File.Exists(file))File.Delete(file);
         foreach (string relative in ManagedFiles) { string file=Path.Combine(dir,relative); if (File.Exists(file)) File.Delete(file); }
-        foreach(string child in managedDirs)if(Directory.Exists(child))Directory.Delete(child,false);
+        foreach(string child in managedDirs.OrderByDescending(p=>p.Length))if(Directory.Exists(child))Directory.Delete(child,false);
         Directory.Delete(dir, false);
     }
     public static string Arguments(bool virtualLan=false) { return "-applaunch 222880 -novid -maxplayers 48 -port 27015 +setmaster disable +sv_lan "+(virtualLan?"0":"1")+" +exec codex_lan_boot.cfg"; }

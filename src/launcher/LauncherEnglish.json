@@ -583,5 +583,9 @@
   "枪法 0–10、战术 0–6 独立选择。枪法 0–3 保留原版 AB 射击参数，也可搭配全部战术档位；4–10 使用分档瞄准，10 为 impossible。战术控制感知、配合、投掷精度和前压节奏。": "Choose Shooting 0–10 and Tactics 0–6 independently. Shooting 0–3 retains native AB firing parameters and supports every tactical grade; 4–10 uses graded aim, with 10 named impossible. Tactics controls perception, teamwork, throw precision and post-blast movement.",
   "未加载战术配装时的原生敌方补给；友军按玩家点数调整。": "Native enemy supply when tactical loadouts are not active; friendlies use the player budget.",
   "所有战术档位共用此敌方装备预算，默认 32 点；我方装备点数独立设置。": "All tactical grades share this enemy equipment budget (32 by default). Friendly supply is independent.",
-  "当前预设：{0}\r\n地图 {1} · 敌方 {2} · 友方 {3} · 枪法 {4} · 战术 {5}": "Current preset: {0}\r\nMap {1} · Enemies {2} · Friendlies {3} · Shooting {4} · Tactics {5}"
+  "当前预设：{0}\r\n地图 {1} · 敌方 {2} · 友方 {3} · 枪法 {4} · 战术 {5}": "Current preset: {0}\r\nMap {1} · Enemies {2} · Friendlies {3} · Shooting {4} · Tactics {5}",
+  "地图或导航尚未下载完整": "Map or navigation download is incomplete",
+  "临时地图资源路径无效": "Invalid temporary map asset path",
+  "临时地图资源超出范围": "Temporary map asset is outside the session directory",
+  "临时地图资源清单过大": "Temporary map asset manifest is too large"
 }

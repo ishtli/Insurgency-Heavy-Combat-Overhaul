@@ -45,7 +45,7 @@ static class InstallerTests {
         string pathBundle=Path.Combine(test,"location");Directory.CreateDirectory(pathBundle);ServerLocation.Save(pathBundle,root);Check(ServerLocation.Resolve(pathBundle,test,null,null)==Path.GetFullPath(root),"Installer and launcher resolved different server locations");
         log.Add("PASS: native installer checks files, installs/repairs verified cached archives and plugins, preserves owner configs, backs up replaced plugins, reuses Valve data, honors cancellation, rejects unsafe paths, and saves the shared server directory");
         ResourceChecks(test,log);
-        var content=new LocalContent();content.Maps.Add("contact_coop");content.Maps.Add("custom_training_coop");content.Maps.Add("pvp_only");var maps=MapSpec.Create(content);
+        var content=new LocalContent();content.Maps.Add("contact_coop");content.Maps.Add("custom_training_coop");content.CheckpointMaps.Add("custom_training_coop");content.Maps.Add("pvp_only");var maps=MapSpec.Create(content);
         Check(maps.Count==2&&maps.All(m=>content.Maps.Contains(m.Token)&&String.IsNullOrEmpty(m.Id))&&maps.Any(m=>m.Token=="custom_training_coop"),"Map selector includes recommendations/uninstalled maps or hides a downloaded cooperative map");
         log.Add("PASS: map catalog uses downloaded cooperative maps without fixed Workshop subscription entries");
     }

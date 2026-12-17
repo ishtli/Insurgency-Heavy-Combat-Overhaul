@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 待发布：社区地图修复 / Unreleased: community maps
+
+- 修复散装工坊地图未被扫描、文件名不含 `coop` 的 Checkpoint 地图被漏掉的问题。按地图玩法定义识别，并检查地图与导航文件完整性。
+- 本地客户端和独立服务端均准备选中地图的资源，并将工坊条目写入房间下载清单。只把已加载的选中社区地图加入当前轮换。
+- 混合 VPK 包按地图资源提取，不复制包内的全局武器配置。退出时清理本次资源，保留 Steam 订阅原件。
+- English: discover loose and VPK Workshop maps from Checkpoint metadata, prepare client/server resources and Workshop IDs, and preserve subscribed files during cleanup. Mixed archives contribute map assets without copying global weapon overrides.
+- [验证记录 / Validation](docs/VALIDATION_WORKSHOP_MAPS.md)
+
 ## 1.1.0 / v1.1.0
 
 - 状态栏分行显示守点成功剩余时间、敌方控点倒计时及各自的暂停原因。

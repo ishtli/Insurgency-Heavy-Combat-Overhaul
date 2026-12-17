@@ -55,7 +55,7 @@ public sealed partial class LanForm {
     private void PrepareClient(SessionProfile selected){
         string root=rootBox.Text;activeRoot=root;clientPrepared=true;seenGame=false;launchTime=DateTime.UtcNow;
         LanSession.Install(root,selected.Map,selected.Theater(),new PlayPreset{FriendlyBots=selected.FriendlyBots},selected.Enemies,Math.Min(selected.Difficulty,3),selected.MaxRounds,selected.FriendlyFire);
-        LanSession.Mount(root,selected.Theater(),content);AiEnhancements.Install(root,selected,content);ClientUi.Install(root,selected.Enabled("botvote"));
+        LanSession.Mount(root,selected.Theater(),content);AiEnhancements.Install(root,selected,content);LanSession.MountMap(root,selected.Map,content);LanSession.WriteWorkshopList(root,selected.Theater(),selected.Map,content);ClientUi.Install(root,selected.Enabled("botvote"));
     }
     private void CleanupClient(){if(!clientPrepared||LanSession.GameRunning())return;LanSession.Cleanup(activeRoot);clientPrepared=false;activeRoot=null;}
     private void StartServerOnly(){
